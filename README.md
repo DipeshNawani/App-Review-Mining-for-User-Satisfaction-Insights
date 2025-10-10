@@ -105,7 +105,7 @@ streamlit run bi_dashboard.py
 - Integrate with app development workflows for continuous feedback analysis
 
 ## License
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License - see the [MIT License](https://opensource.org/licenses/MIT) for details.
 
 ## Author
 - Dipesh Nawani
