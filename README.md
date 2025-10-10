@@ -1,5 +1,8 @@
 # App Review Sentiment Analysis for Play Store Apps
 
+## About
+The App Review Sentiment Analysis project is a comprehensive solution designed to help app developers gain valuable insights from user reviews on the Google Play Store. By leveraging advanced NLP and machine learning techniques, this tool transforms unstructured text reviews into actionable business intelligence, enabling developers to make data-driven decisions for app improvement.
+
 ## Project Overview
 This project analyzes Google Play Store app reviews using natural language processing and machine learning techniques to extract insights about user sentiment, identify common themes in reviews, and cluster similar feedback. The analysis helps app developers understand user feedback and prioritize improvements.
 
