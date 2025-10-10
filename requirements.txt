@@ -1,0 +1,10 @@
+pandas
+numpy
+nltk
+vaderSentiment
+scikit-learn
+gensim
+matplotlib
+wordcloud
+streamlit
+jupyterlab
