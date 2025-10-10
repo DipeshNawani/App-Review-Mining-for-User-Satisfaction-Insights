@@ -106,6 +106,3 @@ streamlit run bi_dashboard.py
 
 ## License
 This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Author
-- Dipesh Nawani
