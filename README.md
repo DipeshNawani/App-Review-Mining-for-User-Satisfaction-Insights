@@ -3,18 +3,44 @@
 ## Project Overview
 This project analyzes Google Play Store app reviews using natural language processing and machine learning techniques to extract insights about user sentiment, identify common themes in reviews, and cluster similar feedback. The analysis helps app developers understand user feedback and prioritize improvements.
 
-## Features
-- **Sentiment Analysis**: Classifies reviews as positive, negative, or neutral using VADER sentiment analysis
-- **TF-IDF Vectorization**: Converts text reviews into numerical features for analysis
-- **K-Means Clustering**: Groups similar reviews to identify common themes and patterns
-- **Interactive Dashboard**: Visualizes insights with filtering capabilities by category, sentiment, and clusters
+## Highlights
+- **Sentiment Analysis Engine** – Classifies reviews as positive, negative, or neutral using VADER sentiment analysis
+- **Feature Engineering Pipeline** – Converts text reviews into numerical features using TF-IDF vectorization
+- **Clustering Framework** – Groups similar reviews with K-Means to identify common themes and patterns
+- **Interactive BI Dashboard** – Visualizes insights with filtering capabilities by category, sentiment, and clusters
+- **Polished Streamlit UX** – Tabbed navigation, rich metrics, and themed dashboards for app developers
 
-## Visualizations
-- Word clouds showing important terms in reviews
-- Scatter plots of clustered reviews
-- Sentiment distribution across app categories
-- Average ratings by category
-- Installs vs. ratings analysis
+## Architecture
+```
+┌──────────┐      ┌────────────┐      ┌─────────────┐      ┌───────────────┐
+│ App Data │  →   │ Sentiment  │  →   │ Clustering  │  →   │ Streamlit UI  │
+│ Reviews  │      │  Analysis  │      │  Engine     │      │  Dashboard    │
+│ Metadata │      └────────────┘      └─────────────┘      └───────────────┘
+```
+
+## Technology Stack
+| Layer | Technologies |
+|-------|--------------|
+| Frontend / UI | Streamlit, Matplotlib, Plotly |
+| Data Processing | Pandas, NumPy, NLTK |
+| NLP | VADER Sentiment, TF-IDF Vectorization |
+| Machine Learning | Scikit-learn (K-Means, PCA) |
+| Visualization | Matplotlib, Wordcloud, Plotly |
+
+## Data Flow
+1. **Data Ingestion** - Load app metadata and reviews from CSV files
+2. **Preprocessing** - Clean text, remove stopwords, and normalize data
+3. **Sentiment Analysis** - Apply VADER to classify review sentiment
+4. **Feature Engineering** - Convert text to TF-IDF vectors
+5. **Clustering** - Group similar reviews using K-Means
+6. **Visualization** - Present insights through interactive dashboard
+
+## Key Visualizations
+- **Word Clouds** - Important terms in positive/negative reviews
+- **Cluster Scatter Plots** - Similar review groupings
+- **Sentiment Distribution** - Breakdown by app category
+- **Rating Analysis** - Average ratings by category
+- **Business Metrics** - Installs vs. ratings correlation
 
 ## Project Structure
 - `sentiment_analysis.py`: Performs sentiment analysis on app reviews
