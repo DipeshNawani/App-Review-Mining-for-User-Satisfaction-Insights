@@ -1,111 +1,250 @@
-# App Review Sentiment Analysis for Play Store Apps
+# 📱 App Review Mining for User Satisfaction Insights
 
-## About
-The App Review Sentiment Analysis project is a comprehensive solution designed to help app developers gain valuable insights from user reviews on the Google Play Store. By leveraging advanced NLP and machine learning techniques, this tool transforms unstructured text reviews into actionable business intelligence, enabling developers to make data-driven decisions for app improvement.
+### Sentiment Analysis · TF-IDF · K-Means Clustering · Interactive BI Dashboard for Google Play Store Reviews
 
-## Project Overview
-This project analyzes Google Play Store app reviews using natural language processing and machine learning techniques to extract insights about user sentiment, identify common themes in reviews, and cluster similar feedback. The analysis helps app developers understand user feedback and prioritize improvements.
+**Tech:** Python · Streamlit · scikit-learn · NLTK (VADER) · Plotly · Pandas · NumPy · Matplotlib · WordCloud
 
-## Highlights
-- **Sentiment Analysis Engine** – Classifies reviews as positive, negative, or neutral using VADER sentiment analysis
-- **Feature Engineering Pipeline** – Converts text reviews into numerical features using TF-IDF vectorization
-- **Clustering Framework** – Groups similar reviews with K-Means to identify common themes and patterns
-- **Interactive BI Dashboard** – Visualizes insights with filtering capabilities by category, sentiment, and clusters
-- **Polished Streamlit UX** – Tabbed navigation, rich metrics, and themed dashboards for app developers
+> Turns unstructured Google Play Store reviews into actionable business intelligence by classifying sentiment, clustering similar feedback and presenting the insights in an interactive dashboard for app developers.
 
-## Architecture
+---
+
+## 📑 Table of Contents
+- [Project at a Glance](#-project-at-a-glance)
+- [Highlights](#-highlights)
+- [Architecture](#-architecture)
+- [Data Flow](#-data-flow)
+- [Technology Stack](#-technology-stack)
+- [Project Structure](#-project-structure)
+- [Dataset](#-dataset)
+- [Getting Started](#-getting-started)
+- [Dashboard](#-dashboard)
+- [Results](#-results)
+- [Key Learnings](#-key-learnings)
+- [Future Work](#-future-work)
+- [License](#-license)
+- [Author](#-author)
+
+---
+
+## 📌 Project at a Glance
+
+| | |
+| :--- | :--- |
+| **Role** | Developer & Author, Dipesh Nawani |
+| **Problem** | App developers receive thousands of free-text reviews that are impossible to read manually, which makes it hard to see what users like, what frustrates them and what to fix first. |
+| **Solution** | An NLP pipeline that cleans reviews, scores sentiment with **VADER**, converts text to **TF-IDF** features, groups similar feedback with **K-Means**, and surfaces everything in a filterable **Streamlit BI dashboard**. |
+| **Scale** | ~64K user reviews across 1,074 apps, joined with metadata for ~10.8K Play Store listings |
+| **Interface** | Streamlit dashboards (`bi_dashboard.py` is the full version) |
+
+---
+
+## ✨ Highlights
+
+- 🎯 **Sentiment Analysis Engine**: classifies reviews as positive, negative or neutral using VADER.
+- 🧮 **Feature Engineering Pipeline**: converts text to numerical features with TF-IDF (unigrams + bigrams).
+- 🧩 **Clustering Framework**: groups similar reviews with K-Means to reveal common themes and patterns.
+- 📊 **Interactive BI Dashboard**: filter by app category, sentiment and cluster.
+- 🎨 **Polished Streamlit UX**: tabbed navigation, rich metrics and themed charts built for app developers.
+
+---
+
+## 🏗️ Architecture
+
+```text
++--------------+     +----------------+     +----------------+     +------------------+
+|  App Data    |     |  Preprocessing |     |   Sentiment    |     |    Clustering    |
+|  Reviews +   | --> |  & Text        | --> |   Analysis     | --> |    Engine        |
+|  Metadata    |     |  Cleaning      |     |   (VADER)      |     | (TF-IDF+K-Means) |
++--------------+     +----------------+     +----------------+     +--------+---------+
+                                                                            |
+                                                                            v
+                                                                  +------------------+
+                                                                  |  Streamlit BI    |
+                                                                  |  Dashboard       |
+                                                                  +------------------+
 ```
-┌──────────┐      ┌────────────┐      ┌─────────────┐      ┌───────────────┐
-│ App Data │  →   │ Sentiment  │  →   │ Clustering  │  →   │ Streamlit UI  │
-│ Reviews  │      │  Analysis  │      │  Engine     │      │  Dashboard    │
-│ Metadata │      └────────────┘      └─────────────┘      └───────────────┘
-```
 
-## Technology Stack
+---
+
+## 🔄 Data Flow
+
+| Step | Stage | Description |
+| :---: | :--- | :--- |
+| 1 | **Data Ingestion** | Load app metadata and reviews from CSV files |
+| 2 | **Preprocessing** | Lowercase, strip non-alphabetic characters, remove stopwords, lemmatize |
+| 3 | **Sentiment Analysis** | Score each review with VADER (compound ≥ 0.05 → positive, ≤ −0.05 → negative, otherwise neutral) |
+| 4 | **Feature Engineering** | TF-IDF vectors: up to 5,000 features, unigrams + bigrams, `min_df=5`, `max_df=0.9` |
+| 5 | **Clustering** | Group similar reviews with K-Means (default `k = 4`) |
+| 6 | **Visualization** | Present insights through the interactive dashboard |
+
+---
+
+## 🛠️ Technology Stack
+
 | Layer | Technologies |
-|-------|--------------|
-| Frontend / UI | Streamlit, Matplotlib, Plotly |
-| Data Processing | Pandas, NumPy, NLTK |
-| NLP | VADER Sentiment, TF-IDF Vectorization |
-| Machine Learning | Scikit-learn (K-Means, PCA) |
-| Visualization | Matplotlib, Wordcloud, Plotly |
+| :--- | :--- |
+| **Frontend / UI** | Streamlit, Plotly, Matplotlib, Seaborn |
+| **Data Processing** | Pandas, NumPy, SciPy, NLTK |
+| **NLP** | VADER Sentiment (NLTK), WordNet Lemmatizer, TF-IDF Vectorization |
+| **Machine Learning** | Scikit-learn (K-Means, PCA) |
+| **Visualization** | Matplotlib, WordCloud, Plotly |
 
-## Data Flow
-1. **Data Ingestion** - Load app metadata and reviews from CSV files
-2. **Preprocessing** - Clean text, remove stopwords, and normalize data
-3. **Sentiment Analysis** - Apply VADER to classify review sentiment
-4. **Feature Engineering** - Convert text to TF-IDF vectors
-5. **Clustering** - Group similar reviews using K-Means
-6. **Visualization** - Present insights through interactive dashboard
+---
 
-## Key Visualizations
-- **Word Clouds** - Important terms in positive/negative reviews
-- **Cluster Scatter Plots** - Similar review groupings
-- **Sentiment Distribution** - Breakdown by app category
-- **Rating Analysis** - Average ratings by category
-- **Business Metrics** - Installs vs. ratings correlation
+## 📁 Project Structure
 
-## Project Structure
-- `sentiment_analysis.py`: Performs sentiment analysis on app reviews
-- `cluster_reviews.py`: Implements K-means clustering on review data
-- `app.py`: Streamlit dashboard for basic visualization
-- `bi_dashboard.py`: Enhanced BI-style dashboard with interactive filters
-- `generate_tfidf_wordcloud.py`: Creates word cloud visualizations from TF-IDF features
-- `generate_kmeans_visualization.py`: Generates cluster visualizations
+```text
+App-Review-Mining-for-User-Satisfaction-Insights/
+│
+├── data/
+│   ├── googleplaystore.csv                # App metadata (category, rating, installs, ...)
+│   ├── googleplaystore_user_reviews.csv   # Raw user reviews
+│   └── reviews_processed.csv              # Reviews with sentiment + cluster (dashboard input)
+│
+├── notebooks/                             # Exploration & preprocessing notebooks
+├── sentiment_analysis.py                  # Cleaning, VADER sentiment, TF-IDF feature extraction
+├── cluster_reviews.py                     # K-Means clustering on TF-IDF features
+├── app.py                                 # Basic Streamlit dashboard
+├── bi_dashboard.py                        # Enhanced BI dashboard with interactive filters
+├── generate_tfidf_wordcloud.py            # Word clouds from TF-IDF features
+├── generate_kmeans_visualization.py       # Cluster scatter plots
+├── load_explore.py                        # Quick data exploration helper
+├── X_tfidf.npz, tfidf_features.txt        # Saved TF-IDF matrix and vocabulary
+├── requirements.txt
+├── LICENSE
+└── README.md
+```
 
-## Dataset
-The project uses Google Play Store datasets:
-- `googleplaystore.csv`: Contains app metadata (category, rating, installs, etc.)
-- `googleplaystore_user_reviews.csv`: Contains user reviews and ratings
+---
 
-## Getting Started
+## 🗂️ Dataset
+
+The project uses the Google Play Store datasets:
+
+| File | Description |
+| :--- | :--- |
+| `googleplaystore.csv` | App metadata: category, rating, size, installs, type, last updated, versions |
+| `googleplaystore_user_reviews.csv` | User reviews and their text |
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
 - Python 3.x
-- Required packages listed in `requirements.txt`
+- Packages listed in `requirements.txt`
 
 ### Installation
-1. Clone the repository
-   ```
-   git clone https://github.com/DipeshNawani/App-Review-Sentiment-Analysis-for-Play-Store-Apps.git
-   ```
-2. Install dependencies
-   ```
-   pip install -r requirements.txt
-   ```
+```bash
+git clone https://github.com/DipeshNawani/App-Review-Mining-for-User-Satisfaction-Insights.git
+cd App-Review-Mining-for-User-Satisfaction-Insights
 
-### Running the Analysis
-1. Run sentiment analysis
-   ```
-   python sentiment_analysis.py
-   ```
-2. Run clustering
-   ```
-   python cluster_reviews.py
-   ```
-3. Generate visualizations
-   ```
-   python generate_tfidf_wordcloud.py
-   python generate_kmeans_visualization.py
-   ```
+python -m venv venv
+# Windows
+venv\Scripts\activate
+# macOS / Linux
+source venv/bin/activate
 
-### Launching the Dashboard
+pip install -r requirements.txt
 ```
+
+### Quick Start: Launch the Dashboard
+Processed data is already included in `data/`, so you can open the dashboard right away:
+```bash
 streamlit run bi_dashboard.py
 ```
 
-## Results
-- Identified key factors influencing user sentiment
-- Discovered clusters of similar feedback to prioritize improvements
-- Created interactive visualizations for exploring app review data
+### Re-running the Full Pipeline
+```bash
+# 1. Clean text, run VADER sentiment, build TF-IDF features
+python sentiment_analysis.py
 
-## Future Work
+# 2. Cluster reviews with K-Means (writes data/reviews_processed.csv)
+python cluster_reviews.py
+
+# 3. Generate visualizations
+python generate_tfidf_wordcloud.py
+python generate_kmeans_visualization.py
+```
+> **Note:** some scripts default to a local `D:\app-review-mining\` working directory for intermediate files. `cluster_reviews.py` accepts `--tfidf`, `--terms` and `--reviews` arguments; update the paths in `sentiment_analysis.py` to match your machine.
+
+---
+
+## 🖥️ Dashboard
+
+**`bi_dashboard.py`** (full BI dashboard)
+- **Sidebar filters**: app category, review sentiment and review cluster
+- **Average rating by category**
+- **Sentiment distribution** (donut chart)
+- **Installs vs. ratings** correlation
+- **Top words by sentiment**: separate Positive / Negative / Neutral tabs
+- **App-specific analysis**: pick an app to see its details and sentiment breakdown
+- **Sample reviews** in Positive / Negative / Neutral tabs
+
+**`app.py`** (basic dashboard): app selector, app details, sentiment chart, top words in negative reviews and sample negative reviews.
+
+### Key Visualizations
+
+| Visualization | Purpose |
+| :--- | :--- |
+| **Word Clouds** | Important terms in positive and negative reviews |
+| **Cluster Scatter Plots** | Visual grouping of similar reviews |
+| **Sentiment Distribution** | Breakdown by app category |
+| **Rating Analysis** | Average ratings by category |
+| **Business Metrics** | Installs vs. ratings correlation |
+
+---
+
+## 📊 Results
+
+Analysis of **64,295 reviews across 1,074 apps**:
+
+| Sentiment | Reviews | Share |
+| :--- | ---: | ---: |
+| Positive | 25,838 | 40.2% |
+| Neutral | 31,184 | 48.5% |
+| Negative | 7,273 | 11.3% |
+
+| Cluster (K-Means, k = 4) | Reviews | Observation |
+| :---: | ---: | :--- |
+| 0 | 63,002 | Dominant general-feedback cluster containing nearly all negative reviews |
+| 1 | 606 | Small, almost entirely positive cluster |
+| 2 | 685 | Small, almost entirely positive cluster |
+| 3 | 2 | Outlier cluster |
+
+**Outcomes**
+- Identified key factors influencing user sentiment
+- Discovered clusters of similar feedback to help prioritize improvements
+- Built interactive visualizations for exploring app review data
+
+> **Notes:** reviews with missing text are cleaned to an empty string, which VADER scores as neutral, so the neutral share includes them. The K-Means result is highly imbalanced at `k = 4`; tuning `k` or moving to topic modeling is a natural next step.
+
+---
+
+## 🧠 Key Learnings
+
+- **End-to-end NLP workflow:** raw reviews → cleaning → sentiment → vectorization → clustering → dashboard, with each stage saved as a reusable artifact (`X_tfidf.npz`, `tfidf_features.txt`, processed CSV).
+- **Lexicon vs. learned sentiment:** VADER gives fast, label-free sentiment scoring, but missing or very short text collapses to neutral and needs explicit handling.
+- **Clustering needs tuning:** K-Means on sparse TF-IDF vectors can produce one dominant cluster, so the choice of `k` and the feature space matter as much as the algorithm.
+- **Dashboards make analysis usable:** sidebar filters over category, sentiment and cluster turn static analysis into something a developer can explore.
+
+---
+
+## 🗺️ Future Work
+
 - Implement topic modeling for more detailed theme extraction
 - Add time-series analysis to track sentiment changes over time
 - Integrate with app development workflows for continuous feedback analysis
 
-## License
-This project is licensed under the MIT License - see the [MIT License](https://opensource.org/licenses/MIT) for details.
+---
 
-## Author
-- Dipesh Nawani
+## 📜 License
+
+This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
+
+---
+
+## 👤 Author
+
+**Dipesh Nawani**
+🔗 GitHub: https://github.com/DipeshNawani
